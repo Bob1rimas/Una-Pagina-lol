@@ -1,0 +1,71 @@
+
+        /* Fondo general azul oscuro profundo con destellos rosa neón y un toque sutil verdoso/cian neón */
+        body {
+            background-color: #090d1a;
+            background-image: 
+                radial-gradient(at 12% 14%, rgba(255, 46, 147, 0.16) 0px, transparent 52%),
+                radial-gradient(at 88% 20%, rgba(0, 245, 160, 0.11) 0px, transparent 48%),
+                radial-gradient(at 78% 86%, rgba(236, 72, 153, 0.14) 0px, transparent 52%),
+                radial-gradient(at 22% 88%, rgba(45, 226, 230, 0.09) 0px, transparent 48%),
+                linear-gradient(160deg, #090d1a 0%, #0b1124 52%, #0e1529 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #1e1b4b;
+            overflow-x: hidden;
+        }
+
+        /* Efecto Glassmorphism luminoso con bordes brillantes rosa neón y destello verde menta neón */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 244, 250, 0.94), rgba(238, 244, 255, 0.92), rgba(236, 253, 245, 0.91));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 105, 180, 0.55);
+            box-shadow: 
+                0 12px 32px -8px rgba(255, 46, 147, 0.25),
+                0 0 18px -4px rgba(0, 245, 160, 0.18);
+        }
+
+        .glass-header {
+            background: linear-gradient(90deg, rgba(255, 241, 248, 0.93), rgba(240, 245, 255, 0.93), rgba(236, 253, 245, 0.92));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 92, 173, 0.55);
+            box-shadow: 0 4px 24px -6px rgba(0, 245, 160, 0.16);
+        }
+
+        /* Diseño tipo Masonry adaptable con columnas CSS */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .masonry-grid { column-count: 2; }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid { column-count: 3; }
+        }
+        @media (min-width: 1280px) {
+            .masonry-grid { column-count: 4; }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Animaciones suaves */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-card {
+            animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Personalización de scrollbar en azul oscuro, rosa neón y verde menta neón */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #090d1a; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #ff2e93, #00f5a0);
+            border-radius: 999px;
+        }
