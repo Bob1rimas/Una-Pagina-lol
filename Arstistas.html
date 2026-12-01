@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header con Galería</title>
+    <!-- Fuentes llamativas de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Plus+Jakarta+Sans:wght@400;600&display=display" rel="stylesheet">
+    
+    <!-- Vinculación con el archivo CSS -->
+    <link rel="stylesheet" href="artistas estilo.css">
+</head>
+
+<!-- Botón / Icono de Perfil de Usuario -->
+<div class="user-profile-widget">
+  <a href="cuenta.html" class="user-avatar-btn" title="Mi Cuenta">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+      <circle cx="12" cy="7" r="4"></circle>
+    </svg>
+  </a>
+</div>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            
+            <!-- Título y Subtítulo del Header -->
+            <div class="header-title-container">
+                <h1 class="header-title">Galería De Artistas</h1>
+                <p class="header-subtitle">Los más capos del Arte</p>
+            </div>
+
+           
+
+        </div>
+    </header>
+
+
+
+
+    
+
+
+    <nav class="navbar">
+    <ul class="nav-links">
+      <li><a href="index.html" >Principal</a></li>
+      <li><a href="Arstistas.html" >Artistas</a></li>
+      <li><a href="Creditos.html">Créditos</a></li>
+    </ul>
+  </nav>
+
+
+
+  <!-- Sección de la Galería de Artistas con la estructura idéntica a la captura -->
+    <main class="artists-section">
+        <div class="artists-gallery-container">
+            <!-- Fila Superior: 4 Artistas -->
+            <div class="top-artists-grid">
+                <!-- Leonardo da Vinci -->
+                <article class="artist-card">
+                    <div class="artist-image-wrapper">
+                        <img src="img/Leonardo.webp" alt="Leonardo da Vinci" class="artist-img">
+                        <div class="artist-overlay"></div>
+                        <div class="artist-info">
+                            <span class="artist-tag">Renacimiento</span>
+                            <h3 class="artist-name">Leonardo da Vinci</h3>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Rafael Sanzio -->
+                <article class="artist-card">
+                    <div class="artist-image-wrapper">
+                        <img src="img/rafael.webp" alt="Rafael Sanzio" class="artist-img">
+                        <div class="artist-overlay"></div>
+                        <div class="artist-info">
+                            <span class="artist-tag">Alto Renacimiento</span>
+                            <h3 class="artist-name">Rafael Sanzio</h3>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Vincent van Gogh -->
+                <article class="artist-card">
+                    <div class="artist-image-wrapper">
+                        <div class="artist-overlay"></div>
+                        <img src="img/Vincent.webp" alt="Vincent van Gogh" class="artist-img">
+                        <div class="artist-info">
+                            <span class="artist-tag">Postimpresionismo</span>
+                            <h3 class="artist-name">Vincent van Gogh</h3>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Frida Kahlo -->
+                <article class="artist-card">
+                    <div class="artist-image-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/1/1e/Frida_Kahlo_%28self_portrait%29.jpg" alt="Frida Kahlo" class="artist-img">
+                        <div class="artist-overlay"></div>
+                        <div class="artist-info">
+                            <span class="artist-tag">Surrealismo / Expresionismo</span>
+                            <h3 class="artist-name">Frida Kahlo</h3>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Fila Inferior: 1 Artista Centrado -->
+            <div class="bottom-artist-row">
+                <!-- Kanye West -->
+                <article class="artist-card">
+                    <div class="artist-image-wrapper">
+                        <img src="img/Kanye.jpg" alt="Kanye West" class="artist-img">
+                        <div class="artist-overlay"></div>
+                        <div class="artist-info">
+                            <span class="artist-tag">Arte Moderno & Música</span>
+                            <h3 class="artist-name">Kanye West (Ye)</h3>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+
+
+  <footer class="main-footer">
+    <div class="footer-container">
+        <!-- Columna 1: Sobre Nosotros -->
+        <div class="footer-column">
+            <h3>Sobre Nosotros</h3>
+            <p>Somos una empresa dedicada a crear soluciones web modernas, atractivas y completamente optimizadas para cualquier dispositivo.</p>
+        </div>
+
+        <!-- Columna 2: Enlaces Rápidos -->
+        <div class="footer-column">
+            <h3>Enlaces Útiles</h3>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Servicios</a></li>
+                <li><a href="#">Portafolio</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+
+        <!-- Columna 3: Contacto / Redes -->
+        <div class="footer-column">
+            <h3>Contacto</h3>
+            <p>Email: contacto@tuweb.com</p>
+            <p>Teléfono: +123 456 789</p>
+            <div class="social-links">
+                <a href="#" class="social-icon">Fb</a>
+                <a href="#" class="social-icon">Tw</a>
+                <a href="#" class="social-icon">Ig</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra inferior de Derechos Reservados -->
+    <div class="footer-bottom">
+        <p>&copy; 2026 Tu Empresa. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script src="artista script.js"></script>
+
+</body>
+</html>

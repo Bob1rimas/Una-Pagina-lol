@@ -1,0 +1,474 @@
+:root {
+    --bg-color: #0b1315;
+    --card-bg: rgba(15, 25, 28, 0.75);
+    --text-main: #ffffff;
+    --text-muted: #94aab0;
+    --accent-turquoise: #2dd4bf;
+    --accent-pink: #f472b6;
+    --accent-purple: #a855f7;
+    --input-bg: rgba(255, 255, 255, 0.03);
+    --input-border: rgba(45, 212, 191, 0.2);
+    --error-color: #fb7185;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Luces artísticas de fondo */
+.art-bg-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    background: 
+        radial-gradient(circle at 85% 15%, rgba(45, 212, 191, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(244, 114, 182, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.08) 0%, transparent 60%);
+}
+
+.palette-blur {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    background: linear-gradient(135deg, rgba(45, 212, 191, 0.18), rgba(244, 114, 182, 0.15));
+    filter: blur(90px);
+    border-radius: 50%;
+    z-index: 1;
+    animation: float 8s ease-in-out infinite alternate;
+}
+
+.palette-blur-1 { top: 10%; right: 10%; }
+.palette-blur-2 { bottom: 10%; left: 10%; animation-delay: -4s; }
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-30px) scale(1.1); }
+}
+
+/* Navegación */
+.nav-bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 5%;
+    width: 100%;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #fff;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--accent-turquoise);
+}
+
+/* Tarjeta del Login */
+.login-wrapper {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1.5rem;
+    flex-grow: 1;
+}
+
+.login-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(45, 212, 191, 0.15);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(45, 212, 191, 0.06);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-turquoise), var(--accent-pink), transparent);
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 2.2rem;
+}
+
+.brush-badge {
+    width: 50px;
+    height: 50px;
+    background: rgba(45, 212, 191, 0.1);
+    border: 1px solid rgba(45, 212, 191, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem auto;
+}
+
+.brush-badge svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--accent-turquoise);
+    transform: rotate(-15deg);
+}
+
+.card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.card-title em {
+    font-style: italic;
+    background: linear-gradient(45deg, var(--accent-turquoise), var(--accent-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.card-subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+/* Campos del Formulario */
+.form-group {
+    margin-bottom: 1.2rem;
+    position: relative;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 1.2rem;
+    width: 18px;
+    height: 18px;
+    stroke: var(--text-muted);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.3s ease;
+}
+
+.form-input {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    padding: 0.9rem 1rem 0.9rem 3rem;
+    color: var(--text-main);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-input::placeholder {
+    color: rgba(148, 170, 176, 0.4);
+}
+
+.form-input:focus {
+    border-color: var(--accent-turquoise);
+    background: rgba(45, 212, 191, 0.05);
+    box-shadow: 0 0 15px rgba(45, 212, 191, 0.2);
+}
+
+.form-input:focus + .input-icon {
+    stroke: var(--accent-turquoise);
+}
+
+.form-input:not(:placeholder-shown):not(.input-invalid) {
+    border-color: rgba(45, 212, 191, 0.6);
+}
+
+/* Mensajes de error instantáneos */
+.error-message {
+    display: block;
+    color: var(--error-color);
+    font-size: 0.78rem;
+    margin-top: 0.4rem;
+    min-height: 1.2rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-input.input-invalid {
+    border-color: var(--error-color) !important;
+    background: rgba(251, 113, 133, 0.05);
+    box-shadow: 0 0 10px rgba(251, 113, 133, 0.2);
+}
+
+.form-input.input-invalid + .input-icon {
+    stroke: var(--error-color);
+}
+
+/* Opciones y Botones Estilizados como Enlaces */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    font-size: 0.85rem;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    accent-color: var(--accent-turquoise);
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.link-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    padding: 0;
+}
+
+.link-btn:hover {
+    color: var(--accent-pink);
+}
+
+.link-btn.highlight {
+    color: var(--accent-turquoise);
+    font-weight: 500;
+}
+
+.link-btn.highlight:hover {
+    color: var(--accent-pink);
+    text-decoration: underline;
+}
+
+/* Botón con Interior Oscuro y Contorno Delgado en Degradado */
+.btn-submit {
+    width: 100%;
+    padding: 1rem;
+    position: relative;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    background: 
+        linear-gradient(#0b1315, #0b1315) padding-box, 
+        linear-gradient(135deg, var(--accent-turquoise), var(--accent-pink)) border-box;
+    border: 1.5px solid transparent;
+
+    color: var(--text-main);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-submit svg {
+    stroke: var(--accent-turquoise);
+    transition: transform 0.3s ease, stroke 0.3s ease;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(45, 212, 191, 0.25), 
+                0 0 10px rgba(244, 114, 182, 0.2);
+    background: 
+        linear-gradient(#111d21, #111d21) padding-box, 
+        linear-gradient(135deg, var(--accent-turquoise), var(--accent-pink)) border-box;
+}
+
+.btn-submit:hover svg {
+    stroke: var(--accent-pink);
+    transform: translateX(3px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* Modales / Paneles Emergentes */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(11, 19, 21, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(45, 212, 191, 0.2);
+    border-radius: 20px;
+    padding: 2.5rem;
+    width: 90%;
+    max-width: 440px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-card {
+    transform: translateY(0);
+}
+
+.close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: var(--accent-pink);
+}
+
+.modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.modal-subtitle {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 1.8rem;
+}
+
+/* Separador y Pie */
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 1.8rem 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.divider span {
+    padding: 0 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.site-footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 1.5rem;
+    color: rgba(148, 170, 176, 0.5);
+    font-size: 0.8rem;
+}
+
+@media (max-width: 480px) {
+    .login-card, .modal-card {
+        padding: 2rem 1.5rem;
+        border-radius: 18px;
+    }
+
+    .card-title {
+        font-size: 1.8rem;
+    }
+
+    .nav-bar {
+        padding: 1.5rem 1rem;
+    }
+}

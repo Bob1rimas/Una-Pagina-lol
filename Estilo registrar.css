@@ -1,0 +1,518 @@
+/* ==========================================================================
+   VARIABLES Y PALETA DE COLORES (AZUL & ROSA)
+   ========================================================================== */
+:root {
+  /* Colores Principales */
+  --primary-blue: #3b82f6;
+  --primary-pink: #ec4899;
+  --dark-pink: #db2777;
+  --light-pink: #fbcfe8;
+  --accent-cyan: #06b6d4;
+  --accent-purple: #8b5cf6;
+
+  /* Modo Oscuro / Fondo */
+  --bg-dark: #090d16;
+  
+  /* Cristal / Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-card: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  
+  /* Tipografía */
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-light: #ffffff;
+  
+  --danger-color: #f43f5e;
+  --success-color: #10b981;
+  
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  
+  --radius-lg: 24px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+  
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   ESTILOS GENERALES
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden;
+  padding: 2rem 1rem;
+}
+
+/* ==========================================================================
+   MANCHAS DE PINTURA ANIMADAS EN EL FONDO (BLOBS ROSA Y AZUL)
+   ========================================================================== */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.6;
+  z-index: -1;
+  animation: float 12s infinite alternate ease-in-out;
+}
+
+.blob-turquoise {
+  top: -10%;
+  left: -5%;
+  width: 450px;
+  height: 450px;
+  background: var(--primary-pink);
+}
+
+.blob-blue {
+  bottom: -10%;
+  right: -5%;
+  width: 500px;
+  height: 500px;
+  background: var(--primary-blue);
+}
+
+.blob-pink {
+  top: 40%;
+  right: 15%;
+  width: 350px;
+  height: 350px;
+  background: var(--dark-pink);
+  animation-delay: -4s;
+}
+
+.blob-purple {
+  bottom: 20%;
+  left: 10%;
+  width: 380px;
+  height: 380px;
+  background: var(--accent-purple);
+  animation-delay: -8s;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(40px, 50px) scale(1.15);
+  }
+}
+
+/* ==========================================================================
+   ESTRUCTURA PRINCIPAL
+   ========================================================================== */
+.main-wrapper {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  max-width: 1200px;
+  width: 100%;
+  z-index: 1;
+}
+
+@media (max-width: 992px) {
+  .main-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   TARJETA IZQUIERDA: FORMULARIO
+   ========================================================================== */
+.art-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25),
+              0 0 30px rgba(236, 72, 153, 0.15);
+}
+
+.art-header {
+  margin-bottom: 2rem;
+}
+
+.art-title {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.art-title span {
+  background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.art-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+/* Alerta */
+.alert-box {
+  display: none;
+  padding: 0.85rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.alert-box.success {
+  display: block;
+  background-color: rgba(16, 185, 129, 0.15);
+  color: var(--success-color);
+  border: 1px solid var(--success-color);
+}
+
+.alert-box.error {
+  display: block;
+  background-color: rgba(244, 63, 94, 0.15);
+  color: var(--danger-color);
+  border: 1px solid var(--danger-color);
+}
+
+/* Formulario */
+.art-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-container input,
+.input-container select,
+textarea {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 1.5px solid rgba(203, 213, 225, 0.8);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-main);
+  transition: var(--transition);
+  outline: none;
+}
+
+textarea {
+  padding: 0.75rem 1rem;
+  resize: vertical;
+}
+
+.field-icon {
+  position: absolute;
+  left: 0.85rem;
+  font-size: 1rem;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.input-container input:focus,
+.input-container select:focus,
+textarea:focus {
+  border-color: var(--primary-pink);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.2);
+}
+
+.error-text {
+  font-size: 0.75rem;
+  color: var(--danger-color);
+  min-height: 1rem;
+}
+
+/* Paleta de Colores de Artista */
+.color-picker-grid {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.2rem;
+}
+
+.color-circle {
+  position: relative;
+  cursor: pointer;
+}
+
+.color-circle input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.circle-btn {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--c);
+  transition: var(--transition);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.color-circle input:checked + .circle-btn {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px var(--c);
+}
+
+/* Checkbox */
+.checkbox-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.checkbox-inline input[type="checkbox"] {
+  accent-color: var(--primary-pink);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.checkbox-inline a {
+  color: var(--primary-pink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.checkbox-inline a:hover {
+  text-decoration: underline;
+}
+
+/* Botón de Envío (Gradiente Rosa a Azul) */
+.btn-submit {
+  background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.5rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
+  margin-top: 0.5rem;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(59, 130, 246, 0.4);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   TARJETA DERECHA: CARNET DE ARTISTA + COMUNIDAD
+   ========================================================================== */
+.art-preview-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Credencial VIP (Fondo Degradado Rosa / Azul) */
+.badge-card {
+  background: linear-gradient(135deg, #1e1b4b 0%, #31103f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  color: var(--text-light);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.badge-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, var(--primary-pink) 0%, transparent 70%);
+  opacity: 0.3;
+}
+
+.badge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.badge-logo {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--primary-pink);
+}
+
+.badge-id {
+  font-size: 0.8rem;
+  font-family: monospace;
+  opacity: 0.7;
+}
+
+.badge-body {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.avatar-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: white;
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+  flex-shrink: 0;
+}
+
+.artist-details h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.artist-details p {
+  font-size: 0.85rem;
+  color: var(--primary-pink);
+  margin-top: 0.2rem;
+}
+
+.artist-details span {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.badge-quote {
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--primary-blue);
+  font-style: italic;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* Tarjeta de Lista de Miembros */
+.gallery-community-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  flex-grow: 1;
+}
+
+.community-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.community-header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.btn-text-danger {
+  background: none;
+  border: none;
+  color: var(--danger-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-text-danger:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+.artist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.empty-msg {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 1.5rem 0;
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - Atelier de Arte & Galería Neo-Acuarela</title>
+  
+  <!-- Fuentes Google: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Vinculación de CSS externo -->
+  <link rel="stylesheet" href="registro estilo.css">
+</head>
+<body>
+
+  <!-- Manchas de pintura animadas de fondo en Azul, Turquesa, Rosado y Morado -->
+  <div class="blob blob-turquoise"></div>
+  <div class="blob blob-blue"></div>
+  <div class="blob blob-pink"></div>
+  <div class="blob blob-purple"></div>
+
+  <div class="main-wrapper">
+    
+    <!-- TARJETA IZQUIERDA: FORMULARIO DE REGISTRO -->
+    <section class="art-card">
+      <header class="art-header">
+        <h1 class="art-title">Atelier <span>Creativo</span></h1>
+        <p class="art-subtitle">Crea tu carnet de artista único e intégrate a la comunidad.</p>
+      </header>
+
+      <!-- Alerta global de validación / éxito -->
+      <div id="alertBox" class="alert-box"></div>
+
+      <form id="registerForm" class="art-form" novalidate>
+        
+        <!-- Nombre / Seudónimo -->
+        <div class="form-group">
+          <label for="fullname">Nombre del Artista o Seudónimo *</label>
+          <div class="input-container">
+            <input type="text" id="fullname" name="fullname" placeholder="Ej. Sofía Aqua" required>
+            <span class="field-icon">🎨</span>
+          </div>
+          <span class="error-text" id="err-fullname"></span>
+        </div>
+
+        <!-- Fila: Correo y Especialidad -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Correo Electrónico *</label>
+            <div class="input-container">
+              <input type="email" id="email" name="email" placeholder="artista@atelier.com" required>
+              <span class="field-icon">✉️</span>
+            </div>
+            <span class="error-text" id="err-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="specialty">Especialidad Principal *</label>
+            <div class="input-container">
+              <select id="specialty" name="specialty" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="Acuarela & Tinta Turquesa">Acuarela & Tinta Líquida</option>
+                <option value="Óleo & Acrílico Azul">Óleo & Acrílico Neón</option>
+                <option value="Arte Digital 3D">Arte Digital 3D & VFX</option>
+                <option value="Ilustración & Manga">Ilustración & Concept Art</option>
+                <option value="Escultura & Cerámica">Escultura & Cerámica</option>
+                <option value="Fotografía Artística">Fotografía Artística</option>
+              </select>
+              <span class="field-icon">🖌️</span>
+            </div>
+            <span class="error-text" id="err-specialty"></span>
+          </div>
+        </div>
+
+        <!-- Fila: Contraseñas -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Contraseña *</label>
+            <div class="input-container">
+              <input type="password" id="password" name="password" placeholder="••••••••" required>
+              <span class="field-icon">🔒</span>
+            </div>
+            <span class="error-text" id="err-password"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirmar Contraseña *</label>
+            <div class="input-container">
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" required>
+              <span class="field-icon">🔑</span>
+            </div>
+            <span class="error-text" id="err-confirmPassword"></span>
+          </div>
+        </div>
+
+        <!-- Paleta de Color Insignia del Artista -->
+        <div class="form-group">
+          <label>Tono Predominante de tu Obra</label>
+          <div class="color-picker-grid">
+            <label class="color-circle" style="--c: #06b6d4;">
+              <input type="radio" name="artistColor" value="#06b6d4" checked>
+              <span class="circle-btn"></span>
+            </label>
+            <label class="color-circle" style="--c: #3b82f6;">
+              <input type="radio" name="artistColor" value="#3b82f6">
+              <span class="circle-btn"></span>
+            </label>
+            <label class="color-circle" style="--c: #ec4899;">
+              <input type="radio" name="artistColor" value="#ec4899">
+              <span class="circle-btn"></span>
+            </label>
+            <label class="color-circle" style="--c: #a855f7;">
+              <input type="radio" name="artistColor" value="#a855f7">
+              <span class="circle-btn"></span>
+            </label>
+            <label class="color-circle" style="--c: #10b981;">
+              <input type="radio" name="artistColor" value="#10b981">
+              <span class="circle-btn"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Manifiesto Creativo / Biografía -->
+        <div class="form-group">
+          <label for="bio">Manifiesto Creativo (Artist Statement)</label>
+          <textarea id="bio" name="bio" rows="2" placeholder="Cuéntanos brevemente la visión detrás de tus lienzos..."></textarea>
+        </div>
+
+        <!-- Aceptación de Términos -->
+        <div class="form-group">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="terms" name="terms" required>
+            <span>Acepto las <a href="#">reglas del taller</a> y políticas de privacidad.</span>
+          </label>
+          <span class="error-text" id="err-terms"></span>
+        </div>
+
+        <!-- Botón de Acción -->
+        <button type="button" class="btn-submit" onclick="registrarUsuarioForzado()">Pintar & Registrar Miembro 🎨</button>
+
+
+      </form>
+    </section>
+
+    <!-- TARJETA DERECHA: CARNET DE ARTISTA + COMUNIDAD REGISTRADA -->
+    <aside class="art-preview-side">
+      
+      <!-- Credencial interactiva que cambia en vivo -->
+      <div class="badge-card" id="badgeCard">
+        <div class="badge-header">
+          <span class="badge-logo">🌊 ATELIER VIP</span>
+          <span class="badge-id" id="previewBadgeId">#ART-0000</span>
+        </div>
+
+        <div class="badge-body">
+          <div class="avatar-ring" id="previewAvatar">
+            <span id="previewInitials">ART</span>
+          </div>
+          <div class="artist-details">
+            <h3 id="previewName">Nombre del Artista</h3>
+            <p id="previewSpecialty">Especialidad no seleccionada</p>
+            <span id="previewEmail">correo@ejemplo.com</span>
+          </div>
+        </div>
+
+        <div class="badge-quote">
+          <p id="previewBio">"El arte lava del alma el polvo de la vida cotidiana."</p>
+        </div>
+      </div>
+
+      <!-- Lista de Miembros Registrados en la Galería -->
+      <div class="gallery-community-card">
+        <div class="community-header">
+          <h3>Galería de Artistas (<span id="userCount">0</span>)</h3>
+          <button type="button" id="btnClearData" class="btn-text-danger">Vaciar Base</button>
+        </div>
+        
+        <div class="artist-list" id="artistList">
+          <p class="empty-msg">No hay registros aún. Sé el primero en pintar tu firma.</p>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- Vinculación de JavaScript externo -->
+  <script src="registro script.js"></script>
+</body>
+</html>

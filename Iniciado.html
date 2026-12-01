@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Cuenta y Personalización - Tema Oscuro</title>
+  <link rel="stylesheet" href="iniciado estilo.css">
+</head>
+<body data-theme="oscuro">
+
+
+  <nav class="navbar">
+    <ul class="nav-links">
+      <li><a href="index.html" >Principal</a></li>
+      <li><a href="Arstistas.html" >Artistas</a></li>
+      <li><a href="Creditos.html">Créditos</a></li>
+      <li><a href="Cuenta.html" id="nav-account">Cuenta</a></li> 
+    </ul>
+  </nav>
+
+  <main class="account-container">
+    
+    <!-- Encabezado de Perfil -->
+    <section class="profile-header">
+      <div class="avatar-wrapper">
+        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80" alt="Foto de perfil" class="avatar-img" id="avatarImg">
+        <button type="button" class="btn-change-avatar" title="Cambiar foto" id="btnChangeAvatar">📷</button>
+      </div>
+      <div class="profile-title">
+        <h2 id="headerName">Usuario Invitado</h2>
+        <p id="headerEmail">invitado@ejemplo.com</p>
+      </div>
+    </section>
+
+    <!-- Formulario de Configuración -->
+    <form class="account-form" id="accountForm" novalidate>
+      
+      <!-- Sección: Datos Personales -->
+      <section class="form-section">
+        <h3 class="section-title">Información Personal</h3>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullName">Nombre completo</label>
+            <input type="text" id="fullName" value="Usuario Invitado" placeholder="Ej. Juan Pérez" required>
+            <span class="error-message" id="fullNameError">Ingresa al menos 3 caracteres.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="username">Nombre de usuario</label>
+            <input type="text" id="username" value="invitado_user" placeholder="Ej. invitado123" required>
+            <span class="error-message" id="usernameError">Mínimo 3 caracteres sin espacios.</span>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" value="invitado@ejemplo.com" placeholder="correo@ejemplo.com" required>
+            <span class="error-message" id="emailError">Ingresa un correo válido (debe incluir '@' y un dominio).</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección: Personalización de Apariencia -->
+      <section class="form-section">
+        <h3 class="section-title">Personalización</h3>
+        
+        <div class="form-group">
+          <label>Tema preferido</label>
+          <div class="theme-options">
+            <label class="theme-card" data-theme="rosado">
+              <input type="radio" name="theme" value="rosado">
+              <span class="theme-color bg-pink"></span>
+              <span>Rosado</span>
+            </label>
+            
+            <label class="theme-card" data-theme="celeste">
+              <input type="radio" name="theme" value="celeste">
+              <span class="theme-color bg-celeste"></span>
+              <span>Celeste</span>
+            </label>
+            
+            <label class="theme-card active" data-theme="oscuro">
+              <input type="radio" name="theme" value="oscuro" checked>
+              <span class="theme-color bg-dark-mixto"></span>
+              <span>Oscuro Neón</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección Nueva: Promoción de Arte y Trabajo -->
+      <section class="form-section">
+        <h3 class="section-title">Promoción e Impacto Artístico</h3>
+        
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="promoCategory">¿Qué deseas promocionar principal de tu perfil?</label>
+            <select id="promoCategory" class="custom-select">
+              <option value="Comisiones Abiertas">🎨 Comisiones e Ilustraciones Personalizadas</option>
+              <option value="Portafolio / Galería">🖼️ Galería / Portafolio Principal</option>
+              <option value="Redes Sociales / Tienda">🚀 Redes Sociales y Tienda de Arte</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="promoLink">Enlace promocional (Portafolio / Instagram / ArtStation)</label>
+            <input type="text" id="promoLink" value="https://artstation.com/invitado" placeholder="https://..." required>
+            <span class="error-message" id="promoLinkError">Ingresa un enlace válido que comience con http:// o https://</span>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="promoBio">Descripción de tu arte / propuesta breve</label>
+            <textarea id="promoBio" rows="2" placeholder="Ej. Ilustrador digital enfocado en estilo anime, concept art y retratos fantasy. ¡Comisiones abiertas!">Ilustrador digital enfocado en arte conceptual, retratos y diseño de personajes. ¡Abierto a comisiones!</textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feedback de estado -->
+      <div class="form-feedback" id="formFeedback"></div>
+
+      <!-- Acciones principales -->
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" id="btnCancel">Restablecer</button>
+        <button type="submit" class="btn-primary" id="btnSubmit">Guardar cambios</button>
+      </div>
+
+      <!-- Botón especial de Promoción -->
+      <div class="promo-action-wrapper">
+        <button type="button" class="btn-promo" id="btnPromote" href="https://www.artstation.com/?sort_by=community&dimension=all">🚀 Promocionar mi Perfil y Arte</button>
+      </div>
+
+      <!-- Vista Previa de la Tarjeta Promocional -->
+      <div class="promo-preview-card" id="promoPreview" style="display: none;">
+        <div class="promo-badge">✨ PERFIL DESTACADO EN LA COMUNIDAD</div>
+        <h4 id="promoTitle">Usuario Invitado</h4>
+        <p class="promo-tag" id="promoCategoryBadge">🎨 Comisiones e Ilustraciones Personalizadas</p>
+        <p class="promo-desc" id="promoDescText">Ilustrador digital enfocado en arte conceptual...</p>
+        <a href="#" target="_blank" class="promo-btn-link" id="promoUrlBtn">Ver Arte / Contactar ➔</a>
+      </div>
+
+      <!-- Enlace directo -->
+      <p class="logout-text">
+        ¿Deseas salir de tu cuenta? 
+        <a href="#" class="logout-link" id="logoutLink">Cerrar sesión</a>
+      </p>
+
+    </form>
+  </main>
+
+  <script src="iniciado script.js"></script>
+</body>
+</html>
